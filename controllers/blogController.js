@@ -12,7 +12,7 @@ exports.createBlog = async (req, res) => {
 };
 
 // READ ALL
-exports.getAllBlogs = async (req, res) => {
+ exports.getAllBlogs = async (req, res) => {
   try {
     const blogs = await Blog.find();
     res.json(blogs);
@@ -22,7 +22,7 @@ exports.getAllBlogs = async (req, res) => {
 };
 
 // READ ONE
-exports.getBlogById = async (req, res) => {
+ exports.getBlogById = async (req, res) => {
   try {
     const blog = await Blog.findById(req.params.id);
     if (!blog) return res.status(404).json({ message: "Blog not found" });
